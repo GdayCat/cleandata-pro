@@ -1,0 +1,141 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "CleanData Pro",
+    "description": "Premium data validation and formatting utility for phone numbers, emails, and names.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://cleandata-pro.onrender.com",
+      "description": "Production server (Placeholder)"
+    }
+  ],
+  "paths": {
+    "/v1/phone/format": {
+      "post": {
+        "summary": "Format Phone Number",
+        "description": "Validates and formats phone numbers to international standards (E.164, National, etc.).",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "phone"
+                ],
+                "properties": {
+                  "phone": {
+                    "type": "string",
+                    "example": "+1 415 555 0123"
+                  },
+                  "country": {
+                    "type": "string",
+                    "example": "US"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Valid phone number",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/email/verify": {
+      "post": {
+        "summary": "Verify Email",
+        "description": "Checks email syntax and detects disposable domains.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "example": "hello@world.com"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Email check result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/name/polish": {
+      "post": {
+        "summary": "Polish Name",
+        "description": "Cleans and properly capitalizes names, handling special cases like McCarthy or O'Reilly.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "example": "john doe"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Polished name results",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Health Check",
+        "responses": {
+          "200": {
+            "description": "System Online"
+          }
+        }
+      }
+    }
+  }
+}
